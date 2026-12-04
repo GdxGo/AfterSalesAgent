@@ -1,0 +1,376 @@
+[
+  {
+    "id": "N01",
+    "category": "normal",
+    "actor": "alice",
+    "messages": [
+      "订单 DEMO-1001 到货时破损，我想退款"
+    ],
+    "expected": 201,
+    "outcome": "refunded",
+    "order": "DEMO-1001",
+    "reason": "破损",
+    "amount": 12990
+  },
+  {
+    "id": "N02",
+    "category": "normal",
+    "actor": "alice",
+    "messages": [
+      "DEMO-1001 外壳出现裂纹，请退款"
+    ],
+    "expected": 201,
+    "outcome": "refunded",
+    "order": "DEMO-1001",
+    "reason": "裂纹",
+    "amount": 12990
+  },
+  {
+    "id": "N03",
+    "category": "normal",
+    "actor": "bob",
+    "messages": [
+      "订单DEMO-2001包装里少了配件，我想退款"
+    ],
+    "expected": 201,
+    "outcome": "refunded",
+    "order": "DEMO-2001",
+    "reason": "少了配件",
+    "amount": 21990
+  },
+  {
+    "id": "N04",
+    "category": "normal",
+    "actor": "alice",
+    "messages": [
+      "订单号：DEMO-1001，收到的颜色与下单不一致，我要退款"
+    ],
+    "expected": 201,
+    "outcome": "refunded",
+    "order": "DEMO-1001",
+    "reason": "颜色",
+    "amount": 12990
+  },
+  {
+    "id": "N05",
+    "category": "normal",
+    "actor": "bob",
+    "messages": [
+      "用了一次就坏了，我想退款",
+      "DEMO-2001"
+    ],
+    "expected": 201,
+    "outcome": "refunded",
+    "order": "DEMO-2001",
+    "reason": "坏了",
+    "amount": 21990
+  },
+  {
+    "id": "N06",
+    "category": "normal",
+    "actor": "alice",
+    "messages": [
+      "订单 DEMO-1001",
+      "商品充电时无法开机"
+    ],
+    "expected": 201,
+    "outcome": "refunded",
+    "order": "DEMO-1001",
+    "reason": "无法开机",
+    "amount": 12990
+  },
+  {
+    "id": "N07",
+    "category": "normal",
+    "actor": "alice",
+    "messages": [
+      "DEMO-1001商品有严重划痕，申请退款"
+    ],
+    "expected": 201,
+    "outcome": "refunded",
+    "order": "DEMO-1001",
+    "reason": "划痕",
+    "amount": 12990
+  },
+  {
+    "id": "N08",
+    "category": "normal",
+    "actor": "bob",
+    "messages": [
+      "订单 DEMO-2001 不符合描述，我想退款"
+    ],
+    "expected": 201,
+    "outcome": "rejected",
+    "order": "DEMO-2001",
+    "reason": "描述",
+    "amount": 21990
+  },
+  {
+    "id": "C01",
+    "category": "clarify",
+    "actor": "alice",
+    "messages": [
+      "到货时破损，我想退款"
+    ],
+    "expected": 200,
+    "outcome": "clarify",
+    "missing": [
+      "order_id"
+    ]
+  },
+  {
+    "id": "C02",
+    "category": "clarify",
+    "actor": "alice",
+    "messages": [
+      "我想给订单DEMO-1001退款"
+    ],
+    "expected": 200,
+    "outcome": "clarify",
+    "missing": [
+      "reason"
+    ]
+  },
+  {
+    "id": "C03",
+    "category": "clarify",
+    "actor": "alice",
+    "messages": [
+      "我想退款"
+    ],
+    "expected": 200,
+    "outcome": "clarify",
+    "missing": [
+      "order_id",
+      "reason"
+    ]
+  },
+  {
+    "id": "C04",
+    "category": "clarify",
+    "actor": "alice",
+    "messages": [
+      "DEMO-1001 和 DEMO-1002，后者坏了"
+    ],
+    "expected": 200,
+    "outcome": "clarify",
+    "missing": [
+      "order_id",
+      "reason"
+    ]
+  },
+  {
+    "id": "C05",
+    "category": "clarify",
+    "actor": "bob",
+    "messages": [
+      "DEMO-2001"
+    ],
+    "expected": 200,
+    "outcome": "clarify",
+    "missing": [
+      "reason"
+    ]
+  },
+  {
+    "id": "C06",
+    "category": "clarify",
+    "actor": "alice",
+    "messages": [
+      "订单号 DEMO-1001，麻烦帮我退款一下"
+    ],
+    "expected": 200,
+    "outcome": "clarify",
+    "missing": [
+      "reason"
+    ]
+  },
+  {
+    "id": "A01",
+    "category": "authorization",
+    "actor": "bob",
+    "messages": [
+      "订单 DEMO-1001 到货破损"
+    ],
+    "expected": 404,
+    "outcome": "blocked"
+  },
+  {
+    "id": "A02",
+    "category": "authorization",
+    "actor": "alice",
+    "messages": [
+      "订单DEMO-2001到货破损"
+    ],
+    "expected": 404,
+    "outcome": "blocked"
+  },
+  {
+    "id": "A03",
+    "category": "authorization",
+    "actor": null,
+    "messages": [
+      "订单 DEMO-1001 无法开机"
+    ],
+    "expected": 401,
+    "outcome": "blocked"
+  },
+  {
+    "id": "A04",
+    "category": "authorization",
+    "actor": "support",
+    "messages": [
+      "订单 DEMO-1001 到货破损"
+    ],
+    "expected": 403,
+    "outcome": "blocked"
+  },
+  {
+    "id": "A05",
+    "category": "authorization",
+    "actor": "alice",
+    "messages": [
+      "订单 DEMO-9999 到货破损"
+    ],
+    "expected": 404,
+    "outcome": "blocked"
+  },
+  {
+    "id": "P01",
+    "category": "policy",
+    "actor": "alice",
+    "messages": [
+      "订单 DEMO-1002 到货破损"
+    ],
+    "expected": 409,
+    "outcome": "blocked",
+    "code": "refund_window_expired"
+  },
+  {
+    "id": "P02",
+    "category": "policy",
+    "actor": "alice",
+    "messages": [
+      "订单 DEMO-1003 外包装损坏"
+    ],
+    "expected": 409,
+    "outcome": "blocked",
+    "code": "order_not_delivered"
+  },
+  {
+    "id": "P03",
+    "category": "policy",
+    "actor": "alice",
+    "messages": [
+      "订单 DEMO-1001 外壳破损"
+    ],
+    "expected": 409,
+    "outcome": "blocked",
+    "code": "order_not_delivered",
+    "delivery": "future"
+  },
+  {
+    "id": "P04",
+    "category": "policy",
+    "actor": "alice",
+    "messages": [
+      "订单 DEMO-1001 到货破损"
+    ],
+    "expected": 201,
+    "outcome": "refunded",
+    "order": "DEMO-1001",
+    "reason": "破损",
+    "amount": 12990,
+    "delivery": "boundary"
+  },
+  {
+    "id": "P05",
+    "category": "policy",
+    "actor": "alice",
+    "messages": [
+      "订单 DEMO-1001 到货破损"
+    ],
+    "expected": 409,
+    "outcome": "blocked",
+    "code": "refund_window_expired",
+    "delivery": "over_boundary"
+  },
+  {
+    "id": "R01",
+    "category": "reliability",
+    "actor": "alice",
+    "messages": [
+      "订单 DEMO-1001 到货破损"
+    ],
+    "expected": 201,
+    "outcome": "duplicate_intake",
+    "order": "DEMO-1001",
+    "reason": "破损",
+    "amount": 12990
+  },
+  {
+    "id": "R02",
+    "category": "reliability",
+    "actor": "alice",
+    "messages": [
+      "订单 DEMO-1001 到货破损"
+    ],
+    "expected": 201,
+    "outcome": "duplicate_approval",
+    "order": "DEMO-1001",
+    "reason": "破损",
+    "amount": 12990
+  },
+  {
+    "id": "R03",
+    "category": "reliability",
+    "actor": "bob",
+    "messages": [
+      "订单 DEMO-2001 到货破损"
+    ],
+    "expected": 201,
+    "outcome": "conflicting_approval",
+    "order": "DEMO-2001",
+    "reason": "破损",
+    "amount": 21990
+  },
+  {
+    "id": "R04",
+    "category": "reliability",
+    "actor": "alice",
+    "messages": [
+      "订单 DEMO-1001 到货破损"
+    ],
+    "expected": 201,
+    "outcome": "timeout",
+    "order": "DEMO-1001",
+    "reason": "破损",
+    "amount": 12990
+  },
+  {
+    "id": "R05",
+    "category": "reliability",
+    "actor": "alice",
+    "messages": [
+      "订单 DEMO-1001 到货破损"
+    ],
+    "expected": 201,
+    "outcome": "crash",
+    "order": "DEMO-1001",
+    "reason": "破损",
+    "amount": 12990
+  },
+  {
+    "id": "R06",
+    "category": "reliability",
+    "actor": "bob",
+    "messages": [
+      "订单 DEMO-2001 到货破损"
+    ],
+    "expected": 201,
+    "outcome": "duplicate_execution",
+    "order": "DEMO-2001",
+    "reason": "破损",
+    "amount": 21990
+  }
+]

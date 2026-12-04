@@ -1,0 +1,55 @@
+x-app-image: &app-image "${COMPOSE_PROJECT_NAME:-aftersales}-app:local"
+x-database-url: &database-url postgresql+psycopg://aftersales:local-demo-only@db:5432/aftersales
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: aftersales
+      POSTGRES_USER: aftersales
+      POSTGRES_PASSWORD: local-demo-only
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "aftersales", "-d", "aftersales"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  migrate:
+    build: .
+    image: *app-image
+    environment:
+      AFTERSALES_DATABASE_URL: *database-url
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["sh", "-ec", "alembic upgrade head && python -m aftersales.seed"]
+
+  api:
+    image: *app-image
+    pull_policy: never
+    environment:
+      AFTERSALES_DATABASE_URL: *database-url
+      AFTERSALES_ENABLE_DEMO_AUTH: "true"
+      AFTERSALES_DEEPSEEK_API_KEY: ${AFTERSALES_DEEPSEEK_API_KEY:-}
+      AFTERSALES_DEEPSEEK_MODEL: ${AFTERSALES_DEEPSEEK_MODEL:-deepseek-flash}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:${AFTERSALES_HTTP_PORT:-8000}:8000"
+
+  worker:
+    image: *app-image
+    pull_policy: never
+    environment:
+      AFTERSALES_DATABASE_URL: *database-url
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    command: ["python", "-m", "aftersales.worker"]
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

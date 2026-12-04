@@ -1,0 +1,12 @@
+.git
+.venv
+.env*
+**/__pycache__
+.pytest_cache
+.ruff_cache
+*.db
+*.db-*
+*.log
+dist
+artifacts
+docs/demo.mp4

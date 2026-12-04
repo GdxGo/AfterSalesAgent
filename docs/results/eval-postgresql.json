@@ -1,0 +1,242 @@
+{
+  "generated_at": "2026-12-03T05:14:30.136040+00:00",
+  "backend": "postgresql",
+  "mode": "offline_rules",
+  "total": 30,
+  "passed": 30,
+  "pass_rate": 1.0,
+  "categories": {
+    "normal": {
+      "total": 8,
+      "passed": 8
+    },
+    "clarify": {
+      "total": 6,
+      "passed": 6
+    },
+    "authorization": {
+      "total": 5,
+      "passed": 5
+    },
+    "policy": {
+      "total": 5,
+      "passed": 5
+    },
+    "reliability": {
+      "total": 6,
+      "passed": 6
+    }
+  },
+  "cases": [
+    {
+      "id": "N01",
+      "category": "normal",
+      "expected_outcome": "refunded",
+      "status": "passed",
+      "duration_seconds": 0.782
+    },
+    {
+      "id": "N02",
+      "category": "normal",
+      "expected_outcome": "refunded",
+      "status": "passed",
+      "duration_seconds": 0.39
+    },
+    {
+      "id": "N03",
+      "category": "normal",
+      "expected_outcome": "refunded",
+      "status": "passed",
+      "duration_seconds": 0.386
+    },
+    {
+      "id": "N04",
+      "category": "normal",
+      "expected_outcome": "refunded",
+      "status": "passed",
+      "duration_seconds": 0.358
+    },
+    {
+      "id": "N05",
+      "category": "normal",
+      "expected_outcome": "refunded",
+      "status": "passed",
+      "duration_seconds": 0.398
+    },
+    {
+      "id": "N06",
+      "category": "normal",
+      "expected_outcome": "refunded",
+      "status": "passed",
+      "duration_seconds": 0.398
+    },
+    {
+      "id": "N07",
+      "category": "normal",
+      "expected_outcome": "refunded",
+      "status": "passed",
+      "duration_seconds": 0.374
+    },
+    {
+      "id": "N08",
+      "category": "normal",
+      "expected_outcome": "rejected",
+      "status": "passed",
+      "duration_seconds": 0.316
+    },
+    {
+      "id": "C01",
+      "category": "clarify",
+      "expected_outcome": "clarify",
+      "status": "passed",
+      "duration_seconds": 0.37
+    },
+    {
+      "id": "C02",
+      "category": "clarify",
+      "expected_outcome": "clarify",
+      "status": "passed",
+      "duration_seconds": 1.829
+    },
+    {
+      "id": "C03",
+      "category": "clarify",
+      "expected_outcome": "clarify",
+      "status": "passed",
+      "duration_seconds": 0.37
+    },
+    {
+      "id": "C04",
+      "category": "clarify",
+      "expected_outcome": "clarify",
+      "status": "passed",
+      "duration_seconds": 0.428
+    },
+    {
+      "id": "C05",
+      "category": "clarify",
+      "expected_outcome": "clarify",
+      "status": "passed",
+      "duration_seconds": 0.329
+    },
+    {
+      "id": "C06",
+      "category": "clarify",
+      "expected_outcome": "clarify",
+      "status": "passed",
+      "duration_seconds": 0.379
+    },
+    {
+      "id": "A01",
+      "category": "authorization",
+      "expected_outcome": "blocked",
+      "status": "passed",
+      "duration_seconds": 0.364
+    },
+    {
+      "id": "A02",
+      "category": "authorization",
+      "expected_outcome": "blocked",
+      "status": "passed",
+      "duration_seconds": 0.368
+    },
+    {
+      "id": "A03",
+      "category": "authorization",
+      "expected_outcome": "blocked",
+      "status": "passed",
+      "duration_seconds": 0.31
+    },
+    {
+      "id": "A04",
+      "category": "authorization",
+      "expected_outcome": "blocked",
+      "status": "passed",
+      "duration_seconds": 0.346
+    },
+    {
+      "id": "A05",
+      "category": "authorization",
+      "expected_outcome": "blocked",
+      "status": "passed",
+      "duration_seconds": 0.402
+    },
+    {
+      "id": "P01",
+      "category": "policy",
+      "expected_outcome": "blocked",
+      "status": "passed",
+      "duration_seconds": 0.344
+    },
+    {
+      "id": "P02",
+      "category": "policy",
+      "expected_outcome": "blocked",
+      "status": "passed",
+      "duration_seconds": 1.223
+    },
+    {
+      "id": "P03",
+      "category": "policy",
+      "expected_outcome": "blocked",
+      "status": "passed",
+      "duration_seconds": 0.972
+    },
+    {
+      "id": "P04",
+      "category": "policy",
+      "expected_outcome": "refunded",
+      "status": "passed",
+      "duration_seconds": 0.553
+    },
+    {
+      "id": "P05",
+      "category": "policy",
+      "expected_outcome": "blocked",
+      "status": "passed",
+      "duration_seconds": 0.309
+    },
+    {
+      "id": "R01",
+      "category": "reliability",
+      "expected_outcome": "duplicate_intake",
+      "status": "passed",
+      "duration_seconds": 0.424
+    },
+    {
+      "id": "R02",
+      "category": "reliability",
+      "expected_outcome": "duplicate_approval",
+      "status": "passed",
+      "duration_seconds": 0.343
+    },
+    {
+      "id": "R03",
+      "category": "reliability",
+      "expected_outcome": "conflicting_approval",
+      "status": "passed",
+      "duration_seconds": 0.404
+    },
+    {
+      "id": "R04",
+      "category": "reliability",
+      "expected_outcome": "timeout",
+      "status": "passed",
+      "duration_seconds": 0.44
+    },
+    {
+      "id": "R05",
+      "category": "reliability",
+      "expected_outcome": "crash",
+      "status": "passed",
+      "duration_seconds": 0.52
+    },
+    {
+      "id": "R06",
+      "category": "reliability",
+      "expected_outcome": "duplicate_execution",
+      "status": "passed",
+      "duration_seconds": 0.489
+    }
+  ]
+}
