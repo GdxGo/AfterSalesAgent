@@ -139,6 +139,16 @@ uv run --locked ruff format --check .
 
 默认每个测试使用独立的 SQLite 文件。若要在 PostgreSQL 上运行相同的测试，先将 `AFTERSALES_TEST_POSTGRES_URL` 指向一个专用测试库。测试会为各用例创建并清理独立 schema，账户需有创建 schema 的权限。
 
+## 规则、纯模型和混合策略对比
+
+[三组评测操作与指标说明](docs/strategy-evaluation.md)提供 30 条退款工单和 16 条意图分类样本。对比脚本默认离线，真实模型调用需要本地配置密钥并显式启用 `--live`。
+
+```powershell
+uv run --locked python -m evaluations.compare --strategy rules --output artifacts/rules.json
+# 配置 .env 后先试跑，每组各取一条退款工单和一条意图样本
+uv run --locked --env-file .env python -m evaluations.compare --strategy all --live --limit 1 --output artifacts/smoke.json
+```
+
 ## 评测与故障复现
 
 ```powershell

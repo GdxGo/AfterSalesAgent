@@ -42,6 +42,9 @@ jobs:
       - run: uv run --locked ruff format --check .
       - run: uv run --locked pytest -q --ignore=tests/test_evaluation.py --junitxml=artifacts/regression.xml
       - run: uv run --locked python scripts/evaluate.py --output artifacts/evaluation.json
+      - name: Compare offline rules on synthetic intake and triage cases
+        if: matrix.backend == 'sqlite'
+        run: uv run --locked python -m evaluations.compare --strategy rules --output artifacts/rules.json
       - uses: actions/upload-artifact@v7
         if: always()
         with:

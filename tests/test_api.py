@@ -328,7 +328,7 @@ def test_deepseek_contract_and_fallback(database, monkeypatch, mode, source, int
     monkeypatch.setenv("AFTERSALES_DEEPSEEK_API_KEY", "test-only")
     monkeypatch.delenv("AFTERSALES_DEEPSEEK_MODEL", raising=False)
     with httpx.Client(transport=httpx.MockTransport(provider)) as model_client:
-        monkeypatch.setattr("aftersales.agent.httpx.post", model_client.post)
+        monkeypatch.setattr("aftersales.language.httpx.post", model_client.post)
         with TestClient(create_app(demo_auth=True, clock=lambda: NOW)) as app:
             ticket_id = app.post(
                 "/tickets",
@@ -840,7 +840,7 @@ def test_natural_intake_model_uses_grounded_fields_or_falls_back(database, monke
 
     monkeypatch.setenv("AFTERSALES_DEEPSEEK_API_KEY", "test-only")
     with httpx.Client(transport=httpx.MockTransport(fake_provider)) as model_client:
-        monkeypatch.setattr("aftersales.agent.httpx.post", model_client.post)
+        monkeypatch.setattr("aftersales.language.httpx.post", model_client.post)
         with TestClient(create_app(demo_auth=True, clock=lambda: NOW)) as app:
             response = app.post("/refund-intake", headers=ALICE, json={"message": message})
     if mode == "hallucinated_order":

@@ -1,5 +1,4 @@
 import os
-from datetime import UTC, datetime
 from pathlib import Path
 from uuid import uuid4
 
@@ -10,8 +9,9 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import make_url
 
+from evaluations.scenarios import NOW as NOW
+
 ROOT = Path(__file__).resolve().parents[1]
-NOW = datetime(2026, 1, 15, 12, tzinfo=UTC)
 
 
 @pytest.fixture

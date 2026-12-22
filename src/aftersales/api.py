@@ -14,6 +14,7 @@ from aftersales.auth import Actor, authenticator, demo_auth_enabled
 from aftersales.db import get_database_url, make_engine
 from aftersales.intake import build_intake_graph
 from aftersales.jobs import complete_existing_job, enqueue_job, retry_job
+from aftersales.language import Language
 from aftersales.models import (
     AuditEvent,
     Order,
@@ -93,11 +94,12 @@ def create_app(
     database_url: str | None = None,
     demo_auth: bool | None = None,
     clock: Callable[[], datetime] = utc_now,
+    language: Language | None = None,
 ) -> FastAPI:
     engine = make_engine(database_url or get_database_url())
     sessions = sessionmaker(engine)
-    triage_graph = build_triage_graph()
-    intake_graph = build_intake_graph()
+    triage_graph = build_triage_graph(language)
+    intake_graph = build_intake_graph(language)
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI):

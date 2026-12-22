@@ -1,0 +1,18 @@
+[
+  {"id":"T01","text":"收到时外壳碎了，我想退款。","intent":"refund"},
+  {"id":"T02","text":"不用再补发了，把钱原路退回来吧。","intent":"refund"},
+  {"id":"T03","text":"不想换货了，麻烦把款项退回。","intent":"refund"},
+  {"id":"T04","text":"The wrong item arrived. I want a refund.","intent":"refund"},
+  {"id":"T05","text":"尺寸太小，请换货。","intent":"exchange"},
+  {"id":"T06","text":"我不想退款，只想换一件。","intent":"exchange"},
+  {"id":"T07","text":"可以帮我把这双换成大一码的吗？","intent":"exchange"},
+  {"id":"T08","text":"I need a replacement in blue.","intent":"exchange"},
+  {"id":"T09","text":"快递三天没更新了。","intent":"logistics"},
+  {"id":"T10","text":"帮我查一下包裹现在到哪了。","intent":"logistics"},
+  {"id":"T11","text":"先不退货，我只想知道什么时候送到。","intent":"logistics"},
+  {"id":"T12","text":"Can you send the tracking number?","intent":"logistics"},
+  {"id":"T13","text":"如何修改发票抬头？","intent":"other"},
+  {"id":"T14","text":"不换货也不退款，我想咨询保修期限。","intent":"other"},
+  {"id":"T15","text":"这个商品应该怎么清洁？","intent":"other"},
+  {"id":"T16","text":"Please email my invoice.","intent":"other"}
+]
