@@ -2,20 +2,24 @@
 
 `v0.4.0` · Python / FastAPI / LangGraph / PostgreSQL / Docker Compose
 
-客户可用自然语言提交全额退款申请。LangGraph 提取订单号和退款原因，信息不足时追问，查单时校验归属。客服批准退款后，后台 Worker 自动领取任务。任务、模拟支付流水、审计事件和回执均保存到数据库。
+客户可以查询订单、退款进度和资格，也可以在多轮对话中申请全额退款。默认采用 **ReAct 与确定性工作流结合** 的方案。简单查询直接读库，复杂请求由 DeepSeek 根据工具结果选择下一步。用户确认后，后端创建待审核申请，客服审批和 Worker 模拟支付各自独立执行。
 
+- [对话架构与可运行的 PowerShell 示例](docs/assistant.md)
+- [真实模型对照实验与失败分析](docs/architecture-results.md) · [28 个合成对话场景](evaluations/dialogues.py)
 - [两分钟演示视频](docs/demo.mp4)（基于实际 HTTP 与 Docker 故障验收记录）
-- [完整测试报告](docs/final-test-report.md)
+- [原退款工作流测试报告](docs/final-test-report.md)
 - [30 条人工标注评测工单](evaluations/cases.json)
 
 ```mermaid
 flowchart TD
-    A[客户自然语言请求] --> B[LangGraph 提取字段]
-    B --> C{信息齐全且订单归属正确}
-    C -->|缺字段| D[补问并返回草稿]
-    D --> A
-    C -->|越权| E[拒绝]
-    C -->|是| F[业务规则校验并提交申请]
+    A[客户发消息] --> B{是否命中简单查询}
+    B -->|是| S[直接查库并返回]
+    B -->|否| C[DeepSeek 决策]
+    C -->|查询| D[后端校验权限并执行工具]
+    D -->|返回观察结果| C
+    C -->|回答或追问| E[渲染已核实的信息]
+    C -->|办理退款| P[校验资格并生成确认单]
+    P -->|用户独立确认| F[复核并提交待审核申请]
     F --> G{客服审批}
     G -->|拒绝| H[拒绝状态]
     G -->|批准| I[同事务入队]
@@ -25,6 +29,10 @@ flowchart TD
     J -->|超时或中断| M[退避或租约到期]
     M --> J
 ```
+
+## 三组真实模型对照
+
+28 个合成场景各跑两轮，三组共享订单、权限和用户确认流程。严格通过次数为固定流程 51/56、逐步 ReAct 54/56、混合方案 56/56。允许额外的正确读取后，后两组均为 56/56。混合方案相对逐步 ReAct 将模型调用从 128 次降至 80 次，Token 总数减少 39.2%。固定流程延迟最低。以上仅为本次开发集结果，详见[实验设计、逐例数据和局限](docs/architecture-results.md)。
 
 ## 在 Windows 本地运行
 
@@ -60,7 +68,13 @@ docker compose up --build
 
 已安装 PostgreSQL 时，可在运行迁移、导入数据、启动 API 前设置 `AFTERSALES_DATABASE_URL`。URL 使用 `postgresql+psycopg://用户名:密码@主机:端口/数据库` 格式。
 
-## 演示退款流程
+## 演示入口
+
+推荐从 `POST /assistant/sessions` 开始。按[对话示例](docs/assistant.md)用 `--env-file .env` 启动 API 可启用模型。未配置密钥时，默认混合模式可回答“DEMO-1001 可以退款吗？”等简单查询。复杂请求需要模型，调用异常会停止本轮操作。
+
+### 原有退款流程
+
+下面的 `/refund-intake` 为明确办理退款的兼容入口，信息齐全时直接提交申请。请将一般的咨询消息发送到对话入口。
 
 | 令牌 | 能力 |
 | --- | --- |
@@ -113,13 +127,15 @@ Swagger 也支持逐步调用 `GET /orders/{order_id}`、`POST /tickets` 和 `PO
 
 默认使用离线关键词分类。启动本地 API 前可通过环境变量 `AFTERSALES_DEEPSEEK_API_KEY` 启用 DeepSeek。使用 Compose 时，也可把该变量放进项目根目录的 `.env`。模型默认 `deepseek-flash`，可用 `AFTERSALES_DEEPSEEK_MODEL` 覆盖。[DeepSeek API 文档](https://api-docs.deepseek.com/)
 
-启用后，自然语言入口会把当前消息发送给 DeepSeek 提取字段，客服分流会发送工单原因。超时、HTTP 错误或响应格式无效时，LangGraph 会用本地规则。分流会将回退来源记为 `rules_fallback`。同时发起的首次分流请求可能各自调用模型，数据库只保存一次分流结果和一条分流审计事件。
+启用后，原有 `/refund-intake` 入口会把当前消息发送给 DeepSeek 提取字段，客服分流会发送工单原因。超时、HTTP 错误或响应格式无效时，LangGraph 会用本地规则。分流会将回退来源记为 `rules_fallback`。同时发起的首次分流请求可能各自调用模型，数据库只保存一次分流结果和一条分流审计事件。
 
 ## 代码与测试
 
 | 目录或文件 | 职责 |
 | --- | --- |
 | `src/aftersales/api.py`、`auth.py` | API 路由、演示鉴权和订单归属校验 |
+| `src/aftersales/assistant/` | 受限工具、决策循环、多轮会话和用户确认 |
+| `evaluations/architecture.py` | 三种执行架构的同场景对照和数据库副作用检查 |
 | `src/aftersales/agent.py` | LangGraph 诉求分类、退款资格和分流建议 |
 | `src/aftersales/intake.py` | 自然语言字段提取、查单工具与补问 |
 | `src/aftersales/payments.py` | 模拟支付流水和幂等键校验 |

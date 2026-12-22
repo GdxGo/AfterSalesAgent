@@ -1,0 +1,94 @@
+{
+  "generated_at": "2026-12-22T16:47:14.106112+00:00",
+  "status": "passed",
+  "steps": [
+    {
+      "label": "services_ready",
+      "evidence": {
+        "version": "0.4.0",
+        "migration": "0005_conversations",
+        "docs_http": 200
+      }
+    },
+    {
+      "label": "clarification",
+      "evidence": {
+        "question": "请补充订单号。",
+        "draft": {
+          "order_id": null,
+          "reason": "到货时破损"
+        }
+      }
+    },
+    {
+      "label": "authorization_and_submission",
+      "evidence": {
+        "other_customer_http": 404,
+        "expired_http": 409,
+        "ticket_id": 2,
+        "refund_id": 1,
+        "order_id": "DEMO-1001",
+        "amount_cents": 12990,
+        "status": "pending_review"
+      }
+    },
+    {
+      "label": "approval",
+      "evidence": {
+        "customer_approval_http": 403,
+        "same_decision": true,
+        "job_status": "queued",
+        "attempts": 0
+      }
+    },
+    {
+      "label": "response_timeout",
+      "evidence": {
+        "provider": "Provider committed refund:1",
+        "payment_key": "refund:1",
+        "payments": 1,
+        "receipt_http": 404,
+        "job_status": "queued",
+        "last_error": "payment_timeout"
+      }
+    },
+    {
+      "label": "worker_crash",
+      "evidence": {
+        "provider": "Provider committed refund:1",
+        "exit_code": 137,
+        "job_status": "running",
+        "attempts": 2,
+        "payments": 1
+      }
+    },
+    {
+      "label": "assistant_recovered",
+      "evidence": {
+        "version": 1,
+        "model_calls": 0
+      }
+    },
+    {
+      "label": "recovered",
+      "evidence": {
+        "database_recreated": true,
+        "attempts": 3,
+        "status": "succeeded",
+        "ticket_status": "refunded",
+        "receipt": "SIM-1",
+        "amount_cents": 12990,
+        "payment_key": "refund:1",
+        "counts": "1|1|1|1",
+        "audit": [
+          "ticket_created",
+          "refund_requested",
+          "refund_approved",
+          "refund_job_queued",
+          "refund_executed"
+        ]
+      }
+    }
+  ],
+  "cleanup": "passed"
+}

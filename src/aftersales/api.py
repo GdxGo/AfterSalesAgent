@@ -10,6 +10,8 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
 
 from aftersales.agent import build_triage_graph
+from aftersales.assistant.planner import Mode
+from aftersales.assistant.routes import register_assistant
 from aftersales.auth import Actor, authenticator, demo_auth_enabled
 from aftersales.db import get_database_url, make_engine
 from aftersales.intake import build_intake_graph
@@ -95,6 +97,8 @@ def create_app(
     demo_auth: bool | None = None,
     clock: Callable[[], datetime] = utc_now,
     language: Language | None = None,
+    assistant_mode: Mode | None = None,
+    assistant_planner: Callable | None = None,
 ) -> FastAPI:
     engine = make_engine(database_url or get_database_url())
     sessions = sessionmaker(engine)
@@ -342,4 +346,13 @@ def create_app(
         query = select(AuditEvent).where(AuditEvent.ticket_id == ticket_id).order_by(AuditEvent.id)
         return [AuditEventView.model_validate(event) for event in session.scalars(query)]
 
+    register_assistant(
+        app,
+        sessions,
+        current_actor,
+        clock,
+        language or Language.configured(),
+        assistant_mode,
+        assistant_planner,
+    )
     return app

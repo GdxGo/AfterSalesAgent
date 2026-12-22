@@ -45,7 +45,12 @@ def main() -> None:
     output.parent.mkdir(parents=True, exist_ok=True)
     project = f"aftersales-smoke-{uuid4().hex[:10]}"
     port = free_port()
-    env = dict(os.environ, AFTERSALES_DEEPSEEK_API_KEY="", AFTERSALES_HTTP_PORT=str(port))
+    env = dict(
+        os.environ,
+        AFTERSALES_DEEPSEEK_API_KEY="",
+        AFTERSALES_ASSISTANT_MODE="hybrid",
+        AFTERSALES_HTTP_PORT=str(port),
+    )
     report = {"generated_at": datetime.now(UTC).isoformat(), "status": "failed", "steps": []}
 
     def run(*arguments, expected=0):
@@ -131,13 +136,25 @@ def main() -> None:
                 "-c",
                 "SELECT version_num FROM alembic_version",
             )
-            assert revision == "0004_payment_ledger"
+            assert revision == "0005_conversations"
             record(
                 "services_ready",
                 {"version": spec["info"]["version"], "migration": revision, "docs_http": 200},
             )
 
             run("stop", "worker")
+            chat = api("/assistant/sessions", 201, "alice", method="POST")
+            chat_path = "/assistant/sessions/" + chat["session_id"]
+            turn = api(
+                chat_path + "/turns",
+                200,
+                "alice",
+                method="POST",
+                body={"version": 0, "message": "DEMO-1001 能退款吗？"},
+            )
+            assert turn["facts"]["check_refund_eligibility"]["code"] == "eligible"
+            assert turn["trace"]["model_calls"] == 0 and not turn["confirmation_id"]
+            api(chat_path, 404, "bob")
             question = api(
                 "/refund-intake",
                 200,
@@ -258,6 +275,10 @@ def main() -> None:
             run("up", "--no-build", "-d", "--wait", "--wait-timeout", "60")
             wait_api()
             assert database_before != run("ps", "-q", "db")
+            snapshot = api(chat_path, 200, "alice")
+            assert snapshot["version"] == 1 and snapshot["order_id"] == "DEMO-1001"
+            assert not snapshot["confirmation_id"]
+            record("assistant_recovered", {"version": snapshot["version"], "model_calls": 0})
             deadline = time.monotonic() + 50
             while time.monotonic() < deadline:
                 job = api(f"{path}/job", 200, "alice")
